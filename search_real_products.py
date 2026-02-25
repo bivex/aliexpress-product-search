@@ -382,11 +382,24 @@ def save_results():
                 for spec in p['specs'][:8]:
                     lines.append(f"- {spec.get('attr_name', '')}: {spec.get('attr_value', '')}")
 
-            available = [s for s in p['sku_details'] if s['stock'] > 0]
+            available = [s for s in p['sku_details'] if s.get('stock', 0) > 0]
             if available:
                 lines.append(f"\n**In-stock SKUs:**")
                 for s in available[:10]:
-                    lines.append(f"- {s['color']}/{s['length']}: {s['price']:.2f}$ ({s['stock']} pcs)")
+                    # Build a robust attributes string from available sku attrs
+                    sku_attrs = s.get('attrs') or {}
+                    attr_parts = []
+                    for k, v in sku_attrs.items():
+                        if v and str(v).strip() and str(v) != 'N/A':
+                            attr_parts.append(str(v))
+                    attr_text = ' / '.join(attr_parts) if attr_parts else ''
+                    sku_id = s.get('sku_id') or ''
+                    price = s.get('price') or 0.0
+                    stock = s.get('stock') or 0
+                    if attr_text:
+                        lines.append(f"- SKU {sku_id}: {attr_text} — {price:.2f}$ ({stock} pcs)")
+                    else:
+                        lines.append(f"- SKU {sku_id}: {price:.2f}$ ({stock} pcs)")
 
             lines.append("\n---\n")
 
