@@ -1,0 +1,24 @@
+{
+  "api": {
+    "app_key": "519154",
+    "app_secret": "5THPmyLi1w11l5eAOk6quq2MJhjl1yL",
+    "redirect_uri": "https://yoursite/api/aliexpress-callback",
+    "authorization_code": "",
+    "access_token": "",
+    "refresh_token": ""
+  },
+  "search": {
+    "max_price": 79.87,
+    "real_products": [
+      "1005010044254073",
+      "1005007011541705",
+      "1005004940160805"
+    ]
+  },
+  "locale": {
+    "ship_to_country": "US",
+    "target_currency": "USD",
+    "target_language": "en_US",
+    "remove_personal_benefit": "false"
+  }
+}
